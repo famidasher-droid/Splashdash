@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#153950">
+  <title>Splashdash · Coast Circuit</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <canvas id="game" aria-label="Splashdash 3D course"></canvas>
+  <div class="hud">
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 3c4 11 17 15 17 28 0 9-8 14-19 14S5 38 5 29C5 18 18 14 26 3Z" fill="#ff779d"/><path d="M13 29c2-7 7-10 12-14" fill="none" stroke="#ffc2ce" stroke-width="4" stroke-linecap="round"/><path d="m24 30 12-6-5 7-9 4Z" fill="#17364c"/></svg>
+        <div><strong>SPLASH<span>DASH</span></strong><small>COAST CIRCUIT · 01</small></div>
+      </div>
+      <div class="stats">
+        <div class="stat score"><small>SCORE</small><b id="score">00000</b></div>
+        <div class="stat mass"><small>PAINT MASS</small><b id="mass">100%</b><div class="meter"><i id="massFill"></i></div></div>
+        <button id="pause" aria-label="Pause game">Ⅱ</button>
+      </div>
+    </header>
+    <div class="course-progress"><i id="progress"></i></div>
+    <div id="intro" class="intro"><small>01 / TRAINING COURSE</small><b>Ride the coast</b><span>Build speed on ramps. Dash into corruption.</span></div>
+    <div id="notice" class="notice" role="status"></div>
+    <div class="readout"><div id="mode" class="mode">FLOW RUN</div><div class="speed"><b id="speed">0</b><small>SPD</small></div></div>
+    <div id="stick" class="stick" aria-label="Movement stick"><div class="stick-cross"></div><div id="knob"></div><span>MOVE</span></div>
+    <div class="actions">
+      <button id="reset" class="reset" aria-label="Reset camera"><span>↻</span><small>CAMERA</small></button>
+      <div class="jump-actions">
+        <button id="high" class="high" aria-label="High jump"><svg viewBox="0 0 32 32"><path d="M16 26V7M8 15l8-8 8 8"/></svg><small>HIGH</small></button>
+        <button id="dash" class="dash" aria-label="Dash jump or homing attack"><svg viewBox="0 0 32 32"><path d="m5 10 8 6-8 6m11-12 8 6-8 6"/></svg><small>DASH</small></button>
+      </div>
+    </div>
+    <div id="inputStatus" class="input-status">Touch controls</div>
+  </div>
+  <div id="overlay" class="overlay hidden">
+    <section><small id="overlayTag">GAME PAUSED</small><h1 id="overlayTitle">Paused</h1><p id="overlayText">Your run is waiting.</p>
+      <button id="resume">Resume</button><button id="restart" class="secondary">Restart course</button>
+    </section>
+  </div>
+  <div id="error" class="error hidden">WebGL is unavailable on this device. Enable hardware acceleration or try a WebGL 2 capable browser.</div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
